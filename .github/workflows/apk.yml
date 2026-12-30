@@ -18,9 +18,6 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: tools/fwprep/go.mod
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
       - name: Setup NDK & Tools
         run: |
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -29,19 +26,19 @@ jobs:
           echo "ANDROID_NDK=$NDK" >> "$GITHUB_ENV"
           sudo apt-get update
           sudo apt-get install -y ninja-build unzip
-      - name: Fetch iOS assets
+      - name: Fetch prebuilt iOS & GPU libs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release download -R tiann/iDroid \
             -p "*.apk" -O up.apk
-          mkdir -p up_dir build
+          mkdir -p up_dir build/gpu/arm64-v8a
           unzip -q up.apk -d up_dir
           cp -r up_dir/assets/* build/ || true
-      - name: Build APK
+          cp -r up_dir/lib/arm64-v8a/* \
+            build/gpu/arm64-v8a/ || true
+      - name: Build Host & APK
         run: |
-          scripts/gpu-sources.sh
-          scripts/build-gpu.sh
           scripts/build.sh
           scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
