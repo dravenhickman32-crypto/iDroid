@@ -34,14 +34,15 @@ jobs:
           echo "ANDROID_NDK=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
           sudo apt-get update && sudo apt-get install -y ninja-build unzip curl jq
 
-      - name: Fetch prebuilt iOS assets from upstream release
+         - name: Fetch prebuilt iOS assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          URL=$(curl -s https://api.github.com/repos/tiann/iDroid/releases/latest
- | jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' | head -n 1)
-          curl -L "$URL" -o upstream.apk
+          gh release download -R tiann/iDroid -p "*.apk" -O upstream.apk
           mkdir -p upstream_extracted build
           unzip -q upstream.apk -d upstream_extracted
           cp -r upstream_extracted/assets/* build/ || true
+
 
       - name: Build GPU & Android APK
         run: |
