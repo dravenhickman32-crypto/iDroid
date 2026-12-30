@@ -36,7 +36,8 @@ jobs:
 
       - name: Fetch prebuilt iOS assets from upstream release
         run: |
-          URL=$(curl -s https://github.com | jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' | head -n 1)
+          URL=$(curl -s https://api.github.com/repos/tiann/iDroid/releases/latest
+ | jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' | head -n 1)
           curl -L "$URL" -o upstream.apk
           mkdir -p upstream_extracted build
           unzip -q upstream.apk -d upstream_extracted
