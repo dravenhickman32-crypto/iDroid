@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: tools/fwprep/go.mod
-      - name: Setup NDK
+      - name: Setup NDK & Rust
         run: |
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$SDK/sdkmanager" "ndk;29.0.14206865"
@@ -26,6 +26,7 @@ jobs:
           echo "ANDROID_NDK=$NDK" >> "$GITHUB_ENV"
           sudo apt-get update
           sudo apt-get install -y ninja-build unzip
+          rustup target add aarch64-linux-android
       - name: Fetch iOS assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
