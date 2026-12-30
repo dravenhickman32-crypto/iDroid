@@ -46,6 +46,7 @@ final class DeviceTier {
      */
     static boolean preferLightDisplay(long totalMemoryBytes, int shortSidePx,
                                       boolean smallGpu, boolean midLowCpu) {
+                                        return true;
         if (smallGpu) return true;
         if (totalMemoryBytes > 0 && totalMemoryBytes <= LOW_RAM_BYTES) return true;
         if (shortSidePx > 0 && shortSidePx <= LOW_SHORT_SIDE_PX) return true;

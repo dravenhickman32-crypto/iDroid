@@ -399,7 +399,7 @@ class GpuPerf {
   // priority (nice 0, unpinned) so frame threads (-8) and guest UI threads (-4) still take
   // precedence, while background daemons (nice 0) and WALT do not starve synchronous compiles.
   // True background precompile (reims-vgpu.precompile) lowers itself to nice +10 separately.
-  static constexpr int kCompileNice = 0;
+  static constexpr int kCompileNice = -2;
 
   // Whether `comm` is a thread whose work is a frame's: listed by name, because Linux truncates a
   // thread's comm to 15 bytes, and the background compile pool shares the window thread's prefix.
@@ -957,7 +957,7 @@ class GpuPerf {
   // thread comm so staged CPU online transitions refresh restored masks while recycled tids are
   // dropped.
   std::unordered_map<int32_t, ManagedAffinity> managed_affinity_;
-  static constexpr auto kScanInterval = std::chrono::milliseconds(500);
+  static constexpr auto kScanInterval = std::chrono::milliseconds(200);
   static constexpr auto kSlowScanInterval = std::chrono::seconds(2);
   std::atomic<int64_t> last_frame_ns_{-1}, last_refresh_ns_{0};
   std::chrono::steady_clock::time_point placed_at_{};  // under lock: the last full scan

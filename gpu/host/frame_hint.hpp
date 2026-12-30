@@ -454,11 +454,11 @@ class FrameHint {
  private:
   static constexpr int64_t kSecondNs = 1000000000;
   static constexpr int64_t kThreadRefreshNs = 2 * kSecondNs;
-  static constexpr int64_t kIdleGapNs = 250000000;
-  static constexpr int64_t kLaunchBoostCooldownNs = 100000000;
+  static constexpr int64_t kIdleGapNs = 750000000;
+  static constexpr int64_t kLaunchBoostCooldownNs = 50000000;
   // Bridge the initial 50 ms GuestWork scan + one frame pair so short compositor swaps
   // during SpringBoard's zoom animation do not immediately pull ADPF headroom back down.
-  static constexpr int64_t kLaunchFloorNs = 100000000;
+  static constexpr int64_t kLaunchFloorNs = 5000000;
   static constexpr size_t kTimes = 256;  // the frames of a second the summary's median is of
   // The most ids a session is ever handed (see the header): below MediaTek's `>= 32` check and
   // within the 128-byte (32-id) vendor field.
